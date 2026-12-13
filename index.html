@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beans &amp; Verse CAFÉ — Specialty Coffee &amp; Poetry in Cox's Bazar</title>
+  <meta name="description" content="Beans & Verse CAFÉ in Cox's Bazar — small-batch specialty coffee, artisan bakes, and quiet shelves of poetry by the Bay of Bengal." />
+  <link rel="icon" href="assets/logo-temp-cropped.jpg" type="image/jpeg" />
+
+  <!-- Google Fonts: Poppins (Static Merged-Contour Geometric Display), Playfair Display (Literary Serif), Plus Jakarta Sans (UI), Hind Siliguri (Bengali) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       Awwwards Velvet Curtain Preloader & Reading Progress Bar
+       ==================================================================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <img src="assets/logo-transparent-light.png" alt="Beans & Verse" class="preloader__logo" />
+      <p class="preloader__whisper">Brewing slow mornings by the Bay of Bengal…</p>
+      <div class="preloader__track">
+        <div class="preloader__bar" id="preloaderBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor (Desktop Hover Devices Only) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="custom-cursor__label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ====================================================================
+       Persistent Adaptive Glass Header
+       ==================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-left">
+      <div class="header-brand-pill">
+        <button class="menu-trigger" id="openDrawerBtn" aria-label="Open navigation menu" aria-expanded="false">
+          <span class="hamburger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <a href="#top" class="brand-logo-link" aria-label="Beans & Verse Home">
+          <img src="assets/logo-transparent-light.png" alt="Beans & Verse CAFÉ" class="brand-logo-img brand-logo-img--light" />
+          <img src="assets/logo-transparent-dark.png" alt="Beans & Verse CAFÉ" class="brand-logo-img brand-logo-img--dark" />
+        </a>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button class="lang-btn is-active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="bn">বাংলা</button>
+      </div>
+      <button class="header-cta" id="headerBookBtn" data-i18n="header.book">BOOK A TABLE</button>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       Full-Screen Espresso Navigation Drawer
+       ==================================================================== -->
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="nav-drawer__top">
+      <a href="#top" class="drawer-logo-link" aria-label="Beans & Verse Home">
+        <img src="assets/logo-transparent-light.png" alt="Beans & Verse CAFÉ" class="drawer-logo-img" />
+      </a>
+      <button class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">&times;</button>
+    </div>
+
+    <div class="nav-drawer__body">
+      <div class="drawer-photo">
+        <img src="assets/story-interior.jpg" alt="Inside Beans & Verse Café in Cox's Bazar" />
+        <div class="drawer-photo__caption" data-i18n="drawer.caption">ROASTED FRESH EVERY MORNING · COX'S BAZAR</div>
+      </div>
+
+      <div>
+        <ul class="drawer-links">
+          <li><a href="#story" class="drawer-nav-link" data-i18n="nav.story">OUR STORY</a></li>
+          <li><a href="#menu" class="drawer-nav-link" data-i18n="nav.menu">THE MENU</a></li>
+          <li><a href="#events" class="drawer-nav-link" data-i18n="nav.events">EVENTS &amp; CATERING</a></li>
+          <li><a href="#visit" class="drawer-nav-link" data-i18n="nav.visit">VISIT US</a></li>
+        </ul>
+
+        <div class="drawer-meta">
+          <div>
+            <div class="drawer-meta__label" data-i18n="drawer.contactLabel">CONTACT</div>
+            <p class="drawer-meta__text">
+              <a href="tel:+8801711004829">+880 1711-004829</a><br />
+              <a href="mailto:hello@beansandverse.com">hello@beansandverse.com</a><br />
+              <a href="#social" class="drawer-nav-link">@beansandverse.cxb</a>
+            </p>
+          </div>
+          <div>
+            <div class="drawer-meta__label" data-i18n="drawer.findLabel">FIND US</div>
+            <p class="drawer-meta__text" data-i18n-html="drawer.address">
+              Kolatoli Marine Drive Road<br />
+              Near Sugandha Point<br />
+              Cox's Bazar 4700, Bangladesh
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-drawer__footer">
+      <div>
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="liveClockWeather">IT IS 10:00 AM · 26°C SEA BREEZE IN COX'S BAZAR</span>
+      </div>
+      <div>BEANS &amp; VERSE CAFÉ · EST. 2026</div>
+    </div>
+  </aside>
+
+  <!-- ====================================================================
+       Hero Section (Framed Full-Viewport Card)
+       ==================================================================== -->
+  <div class="hero-wrapper" id="top">
+    <section class="hero" data-header-theme="dark">
+      <img src="assets/hero-cafe.jpg" alt="Iced specialty latte, almond croissant, and open poetry book at Beans & Verse Café" class="hero__bg" id="heroParallaxBg" />
+      <canvas class="hero__motes" id="heroMotes" aria-hidden="true"></canvas>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <div class="hero__main">
+          <div class="rating-badge" aria-label="4.9 out of 5 stars on Google from 248 reviews">
+            <span class="rating-badge__g">G</span>
+            <span class="rating-badge__stars" aria-hidden="true">★★★★★</span>
+            <span class="rating-badge__text" id="ratingTicker">4.9 · 248 reviews</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="display-outline--light" data-i18n="hero.line1">ROASTED BEANS.</span>
+            <span class="display-outline--light" data-i18n="hero.line2">COASTAL VERSES.</span>
+            <span data-i18n="hero.line3">COX'S BAZAR MORNINGS.</span>
+          </h1>
+
+          <p class="hero__desc" data-i18n-html="hero.desc">
+            Something warm is always brewing on <strong>Marine Drive</strong>. Small-batch single-origin espresso, warm artisan bakes, and shelves of poetry &amp; stories by the sea.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#menu" class="btn-pill btn-pill--caramel">
+              <span data-i18n="hero.ctaPrimary">EXPLORE THE MENU</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#story" class="btn-link" data-i18n="hero.ctaSecondary">ABOUT THE CAFÉ</a>
+          </div>
+        </div>
+
+        <a href="#story" class="scroll-badge" aria-label="Scroll down to Our Story">
+          <svg class="scroll-badge__ring" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <path id="scrollCirclePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+            </defs>
+            <text fill="currentColor" font-size="9.5" font-weight="700" letter-spacing="3.6">
+              <textPath href="#scrollCirclePath">SCROLL DOWN · SIP &amp; READ · </textPath>
+            </text>
+          </svg>
+          <svg class="scroll-badge__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 12h15v8a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6v-8Z" />
+            <path d="M21 14h2.5a3 3 0 0 1 0 6H21" />
+            <path d="M11 7c0-1.5 1.5-2 1.5-3.5M15.5 7c0-1.5 1.5-2 1.5-3.5" />
+          </svg>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ====================================================================
+       Kinetic Editorial Marquee Ribbon
+       ==================================================================== -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>SINGLE-ORIGIN ARABICA</span><span class="marquee-dot">&#10022;</span>
+      <span>COX'S BAZAR MARINE DRIVE</span><span class="marquee-dot">&#10022;</span>
+      <span>FRIDAY POETRY NIGHTS</span><span class="marquee-dot">&#10022;</span>
+      <span>SMALL-BATCH ROASTED</span><span class="marquee-dot">&#10022;</span>
+      <span>WARM CARDAMOM BAKES</span><span class="marquee-dot">&#10022;</span>
+      <span>SEA BREEZE &amp; CHAPTERS</span><span class="marquee-dot">&#10022;</span>
+      <span>SINGLE-ORIGIN ARABICA</span><span class="marquee-dot">&#10022;</span>
+      <span>COX'S BAZAR MARINE DRIVE</span><span class="marquee-dot">&#10022;</span>
+      <span>FRIDAY POETRY NIGHTS</span><span class="marquee-dot">&#10022;</span>
+      <span>SMALL-BATCH ROASTED</span><span class="marquee-dot">&#10022;</span>
+      <span>WARM CARDAMOM BAKES</span><span class="marquee-dot">&#10022;</span>
+      <span>SEA BREEZE &amp; CHAPTERS</span><span class="marquee-dot">&#10022;</span>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Our Story Intro (Cream Canvas)
+       ==================================================================== -->
+  <section class="story-intro" id="story" data-header-theme="light">
+    <div class="container">
+      <div class="story-intro__inner reveal">
+        <span class="eyebrow" data-i18n="story.eyebrow">OUR STORY</span>
+        <h2 class="story-intro__heading">
+          <span class="display-outline--dark" data-i18n="story.headingTop">A RITUAL</span>
+          <span class="serif-italic" data-i18n="story.headingBottom">reimagined</span>
+        </h2>
+        <div class="story-intro__body">
+          <p data-i18n="story.p1">
+            Born along the golden shoreline of Cox's Bazar, Beans &amp; Verse began with a simple wish: to craft a sanctuary where specialty coffee meets unhurried conversation and the quiet magic of a good book.
+          </p>
+          <p data-i18n="story.p2">
+            Every morning we dial in ethically sourced Arabica beans roasted in small batches, pair them with cardamom-scented bakes fresh from our oven, and leave open notebooks on every walnut table for travelers and locals alike.
+          </p>
+          <p data-i18n="story.p3">
+            Whether you arrive straight from a sunrise walk on Kolatoli Beach or linger for an evening poetry reading, your corner seat is always waiting.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       Interactive Story Card-Stack Carousel (Deep Espresso + Wave)
+       ==================================================================== -->
+  <section class="story-band" data-header-theme="dark">
+    <div class="container">
+      <div class="story-band__grid">
+        <div class="reveal">
+          <!-- Minimalist Line-Art Coffee & Open Book SVG -->
+          <svg class="story-band__icon" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 68c12-6 22-6 34 0 12-6 22-6 34 0" />
+            <path d="M14 68V42c12-6 22-6 34 0 12-6 22-6 34 0v26" />
+            <path d="M48 42v26" />
+            <path d="M35 28h22v7a11 11 0 0 1-22 0v-7Z" />
+            <path d="M57 30h4a4 4 0 0 1 0 8h-4" />
+            <path d="M42 20c0-3 2.5-4 2.5-7M49 20c0-3 2.5-4 2.5-7" />
+          </svg>
+
+          <blockquote class="story-band__quote" id="storyQuote">
+            “Because Beans &amp; Verse is more than a coffee shop—it's a coastal living room for slow mornings and unhurried chapters.”
+          </blockquote>
+          <p class="story-band__sub" id="storySub">
+            Warm walnut shelves, ocean-breeze light, and curated Bengali &amp; world poetry waiting beside your cup.
+          </p>
+
+          <div class="story-controls">
+            <button class="circle-btn" id="prevCardBtn" aria-label="Previous story card">&larr;</button>
+            <button class="circle-btn" id="nextCardBtn" aria-label="Next story card">&rarr;</button>
+            <span class="story-counter" id="storyCounter">01 / 04</span>
+          </div>
+        </div>
+
+        <div class="deck-area reveal">
+          <div class="deck-hint">
+            <span data-i18n="deck.hint">DRAG OR CLICK CARD</span>
+            <span aria-hidden="true">&rarr;</span>
+          </div>
+          <div class="card-deck" id="cardDeck" role="region" aria-label="Beans & Verse photo story deck">
+            <article class="deck-card" data-index="0" data-pos="0">
+              <img src="assets/story-interior.jpg" alt="Cozy wooden bookshelves and sunlit reading nook at Beans & Verse" />
+              <div class="deck-card__caption" data-i18n="deck.c0">The Reading Nook · Marine Drive</div>
+            </article>
+            <article class="deck-card" data-index="1" data-pos="1">
+              <img src="assets/story-pour.jpg" alt="Barista pouring silky latte art into a dark ceramic cup" />
+              <div class="deck-card__caption" data-i18n="deck.c1">Single-Origin Microfoam Craft</div>
+            </article>
+            <article class="deck-card" data-index="2" data-pos="2">
+              <img src="assets/story-books.jpg" alt="Open poetry book with steaming coffee at golden hour" />
+              <div class="deck-card__caption" data-i18n="deck.c2">Golden Hour Verses &amp; Pour-Over</div>
+            </article>
+            <article class="deck-card" data-index="3" data-pos="3">
+              <img src="assets/story-pastries.jpg" alt="Artisan pastries and iced matcha espresso on stoneware" />
+              <div class="deck-card__caption" data-i18n="deck.c3">Baked Warm Every Morning</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Smooth Curved SVG Wave Divider into Cream Menu -->
+    <div class="wave-divider wave-divider--bottom" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path fill="#FAF6F0" d="M0,32 C360,96 1080,0 1440,56 L1440,90 L0,90 Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       Signature WOW Feature: Interactive "Verse of the Cup" Pairing Ritual
+       ==================================================================== -->
+  <section class="verse-ritual" id="verseRitual" data-header-theme="light">
+    <div class="container">
+      <div class="verse-card reveal">
+        <div class="verse-card__header">
+          <span class="eyebrow eyebrow--left" data-i18n="verse.eyebrow">THE VERSE OF THE CUP</span>
+          <div class="verse-moods" role="group" aria-label="Choose your coastal mood">
+            <button type="button" class="mood-pill is-active" data-mood="sunrise" data-i18n="verse.mSunrise">Sunrise Walk</button>
+            <button type="button" class="mood-pill" data-mood="rain" data-i18n="verse.mRain">Monsoon Rain</button>
+            <button type="button" class="mood-pill" data-mood="golden" data-i18n="verse.mGolden">Golden Hour</button>
+            <button type="button" class="mood-pill" data-mood="night" data-i18n="verse.mNight">Late Chapter</button>
+          </div>
+        </div>
+
+        <div class="verse-card__body">
+          <p class="verse-card__poem" id="versePoem"></p>
+          <div class="verse-card__pairing">
+            <div>
+              <span class="verse-card__pair-label" data-i18n="verse.pairLabel">PAIRED BREW</span>
+              <strong class="verse-card__brew" id="verseBrew">Sea Salt Caramel Latte · ৳ 340</strong>
+            </div>
+            <div class="verse-card__btns">
+              <button type="button" class="verse-action-btn" id="nextVerseBtn" data-i18n="verse.another">ANOTHER VERSE &#8635;</button>
+              <button type="button" class="verse-action-btn verse-action-btn--primary" id="copyVerseBtn" data-i18n="verse.copy">COPY VERSE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       Interactive Menu Section ("The Menu" / মেনু)
+       ==================================================================== -->
+  <section class="menu-section" id="menu" data-header-theme="light">
+    <div class="container">
+      <div class="menu-header reveal">
+        <div>
+          <span class="eyebrow eyebrow--left" data-i18n="menu.eyebrow">THE MENU</span>
+          <h2 class="menu-header__title" id="menuDynamicHeading">
+            <span class="serif-italic">Our signature</span>
+            BREWS
+          </h2>
+        </div>
+        <p class="menu-header__desc" id="menuDynamicDesc">
+          Crafted with freshly roasted Arabica beans, house-made spiced syrups, and silky dairy or oat milk—brewed to match the rhythm of the tide.
+        </p>
+      </div>
+
+      <div class="menu-tabs-wrap reveal">
+        <div class="menu-tabs" role="tablist" aria-label="Menu chapters">
+          <button class="menu-tab is-active" role="tab" aria-selected="true" data-tab="caffeine">
+            <span class="menu-tab__num">CH. 01</span>
+            <span class="menu-tab__name" data-i18n="menu.tabCaffeine">The Caffeine Edit</span>
+            <span class="menu-tab__count">17</span>
+          </button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-tab="noncoffee">
+            <span class="menu-tab__num">CH. 02</span>
+            <span class="menu-tab__name" data-i18n="menu.tabNonCoffee">Tales without Espresso</span>
+            <span class="menu-tab__count">12</span>
+          </button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-tab="juice">
+            <span class="menu-tab__num">CH. 03</span>
+            <span class="menu-tab__name" data-i18n="menu.tabJuice">The Juice Studio</span>
+            <span class="menu-tab__count">04</span>
+          </button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-tab="bites">
+            <span class="menu-tab__num">CH. 04</span>
+            <span class="menu-tab__name" data-i18n="menu.tabBites">Bites &amp; Verse</span>
+            <span class="menu-tab__count">11</span>
+          </button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-tab="pearl">
+            <span class="menu-tab__num">CH. 05</span>
+            <span class="menu-tab__name" data-i18n="menu.tabPearl">The Pearl Chapters</span>
+            <span class="menu-tab__count">06</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Filter Chips, Surprise Me Roulette & Live Cross-Chapter Search Bar -->
+      <div class="menu-toolbar reveal">
+        <div class="menu-filters" role="group" aria-label="Filter menu items">
+          <button type="button" class="filter-chip is-active" data-filter="all" data-i18n="menu.fAll">All</button>
+          <button type="button" class="filter-chip" data-filter="best" data-i18n="menu.fBest">&#9733; Signature</button>
+          <button type="button" class="filter-chip" data-filter="warm" data-i18n="menu.fWarm">Warm</button>
+          <button type="button" class="filter-chip" data-filter="iced" data-i18n="menu.fIced">Cold / Iced</button>
+          <button type="button" class="filter-chip filter-chip--surprise" id="surpriseMeBtn" data-i18n="menu.surprise">&#10022; Surprise Me</button>
+        </div>
+        <div class="menu-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="menuSearchInput" placeholder="Search boba, matcha, burger, latte..." aria-label="Search all menu chapters" />
+        </div>
+      </div>
+
+      <!-- Populated cleanly by app.js with balanced even-row grids, quick-add & tasting modal -->
+      <div id="menuContainer" class="reveal"></div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       Full-Bleed Events & Poetry Nights Banner
+       ==================================================================== -->
+  <section class="events-banner" id="events" data-header-theme="dark">
+    <img src="assets/events-banner.jpg" alt="Overhead spread of specialty coffee, kraft pastry boxes, and poetry notebooks" class="events-banner__bg" />
+    <div class="events-banner__scrim" aria-hidden="true"></div>
+
+    <div class="events-banner__inner reveal">
+      <span class="eyebrow eyebrow--light" data-i18n="events.eyebrow">EVENTS &amp; CATERING</span>
+      <h2 class="events-banner__title">
+        <span class="display-outline--light" data-i18n="events.line1">SLOW EVENINGS,</span>
+        <span data-i18n="events.line2">SWEETER WITH BEANS &amp; VERSE</span>
+      </h2>
+      <p class="events-banner__desc" data-i18n="events.desc">
+        Host intimate poetry nights, acoustic sessions, coastal book launches, or order curated coffee &amp; pastry boxes for your Cox's Bazar retreats and celebrations.
+      </p>
+      <button class="btn-pill btn-pill--caramel" id="openEventModalBtn">
+        <span data-i18n="events.cta">INQUIRE OR BOOK NOW</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       Instagram / Community Gallery Strip
+       ==================================================================== -->
+  <section class="social-section" id="social" data-header-theme="light">
+    <div class="container">
+      <div class="social-header reveal">
+        <div>
+          <span class="eyebrow eyebrow--left" data-i18n="social.eyebrow">BEANS &amp; VERSE ON INSTAGRAM</span>
+          <h2 class="social-header__title">
+            <span class="display-outline--dark" data-i18n="social.line1">SEE WHAT'S BREWING</span>
+            <span data-i18n="social.line2">BY THE SHORE.</span>
+          </h2>
+        </div>
+
+        <div class="social-header__right">
+          <p data-i18n="social.desc">
+            Join 3,400+ coffee lovers, travelers, and poetry readers sharing golden-hour pours and weekly open-mic nights in Cox's Bazar.
+          </p>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--caramel">
+            <span>@BEANSANDVERSE.CXB</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="social-strip reveal">
+        <a href="#social" class="social-tile">
+          <img src="assets/hero-cafe.jpg" alt="Sea Salt Caramel Iced Latte at Beans & Verse" />
+          <div class="social-tile__overlay">Sea Salt Caramel Iced Latte</div>
+        </a>
+        <a href="#social" class="social-tile">
+          <img src="assets/story-interior.jpg" alt="Sunlit wooden bookshelves at Beans & Verse" />
+          <div class="social-tile__overlay">Quiet Corners &amp; Poetry Shelves</div>
+        </a>
+        <a href="#social" class="social-tile">
+          <img src="assets/story-pour.jpg" alt="Barista rosetta latte art pour" />
+          <div class="social-tile__overlay">Morning Rosetta Pours</div>
+        </a>
+        <a href="#social" class="social-tile">
+          <img src="assets/story-books.jpg" alt="Open poetry book with warm coffee at sunset" />
+          <div class="social-tile__overlay">Sunset Chapters on Marine Drive</div>
+        </a>
+        <a href="#social" class="social-tile">
+          <img src="assets/story-pastries.jpg" alt="Cardamom cinnamon roll and Basque cheesecake" />
+          <div class="social-tile__overlay">Warm Cardamom Rolls &amp; Matcha</div>
+        </a>
+        <a href="#social" class="social-tile">
+          <img src="assets/events-banner.jpg" alt="Curated café catering boxes and pour-over" />
+          <div class="social-tile__overlay">Curated Café Gift Boxes</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       Location & Visit Us (Deep Espresso + Wave + Custom Cox's Bazar Map)
+       ==================================================================== -->
+  <section class="visit-section" id="visit" data-header-theme="dark">
+    <div class="wave-divider wave-divider--top" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path fill="#FAF6F0" d="M0,0 L1440,0 L1440,42 C1080,94 360,6 0,64 Z"></path>
+      </svg>
+    </div>
+
+    <div class="container">
+      <div class="visit-header reveal">
+        <span class="eyebrow eyebrow--light" data-i18n="visit.eyebrow">DROP BY FOR A CUP</span>
+        <h2 class="visit-header__title">
+          <span class="display-outline--light" data-i18n="visit.headingTop">FIND US IN</span>
+          <span class="serif-italic" data-i18n="visit.headingBottom">Cox's Bazar.</span>
+        </h2>
+      </div>
+
+      <div class="visit-grid reveal">
+        <!-- Custom Espresso-Themed Interactive Street Map of Cox's Bazar -->
+        <div class="map-card">
+          <div class="map-controls" aria-label="Map zoom controls">
+            <button class="map-ctrl-btn" id="mapZoomIn" aria-label="Zoom in">+</button>
+            <button class="map-ctrl-btn" id="mapZoomOut" aria-label="Zoom out">&minus;</button>
+            <button class="map-ctrl-btn" id="mapReset" aria-label="Reset map view">&#8982;</button>
+          </div>
+
+          <div class="map-viewport" id="mapViewport">
+            <svg class="map-canvas" id="mapCanvas" viewBox="0 0 720 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized map of Kolatoli Marine Drive, Cox's Bazar showing Beans & Verse Café">
+              <!-- Deep espresso land & subtle Bay of Bengal water -->
+              <rect width="720" height="480" fill="#231008" />
+              <path d="M0,250 C140,290 250,350 380,480 L0,480 Z" fill="#180b05" />
+              <path d="M0,275 C135,315 235,370 345,480" stroke="#3c2012" stroke-width="2" stroke-dasharray="6 8" fill="none" />
+              <text x="58" y="422" fill="#7c5238" font-family="Playfair Display, serif" font-style="italic" font-size="18" letter-spacing="2">Bay of Bengal</text>
+
+              <!-- City Blocks -->
+              <g fill="#2e160c" stroke="#3c1f12" stroke-width="1">
+                <rect x="190" y="60" width="110" height="65" rx="6" />
+                <rect x="325" y="50" width="140" height="75" rx="6" />
+                <rect x="490" y="60" width="150" height="80" rx="6" />
+                <rect x="260" y="155" width="130" height="85" rx="6" />
+                <rect x="420" y="165" width="135" height="90" rx="6" />
+                <rect x="575" y="175" width="110" height="100" rx="6" />
+                <rect x="415" y="290" width="145" height="95" rx="6" />
+                <rect x="585" y="305" width="115" height="110" rx="6" />
+              </g>
+
+              <!-- Major Roads -->
+              <g stroke="#542e1b" stroke-linecap="round" fill="none">
+                <path d="M30,195 C180,230 330,300 470,470" stroke="#c87a42" stroke-width="6" opacity="0.65" />
+                <path d="M120,20 L290,260 L540,460" stroke-width="4" />
+                <path d="M340,15 L520,275 L690,440" stroke-width="3.5" />
+                <path d="M160,145 L690,145" stroke-width="3.5" />
+                <path d="M270,270 L700,270" stroke-width="3" />
+              </g>
+
+              <!-- Road & Landmark Labels -->
+              <g fill="#c9a58c" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">
+                <text x="195" y="246" transform="rotate(26 195,246)" fill="#f2be92">MARINE DRIVE ROAD</text>
+                <text x="415" y="138">HOTEL MOTEL ZONE</text>
+                <text x="458" y="262">KOLATOLI ROAD</text>
+              </g>
+
+              <!-- Landmarks -->
+              <g fill="#a87c60" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">
+                <circle cx="215" cy="212" r="4" fill="#c87a42" />
+                <text x="135" y="200">SUGANDHA POINT</text>
+                <circle cx="115" cy="115" r="4" fill="#c87a42" />
+                <text x="126" y="119">LABONI BEACH</text>
+                <circle cx="515" cy="395" r="4" fill="#c87a42" />
+                <text x="526" y="399">KOLATOLI CIRCLE</text>
+              </g>
+
+              <!-- Beans & Verse Pulsing Pin -->
+              <g transform="translate(362, 232)">
+                <circle r="28" fill="#e49f66" opacity="0.18">
+                  <animate attributeName="r" values="18;34;18" dur="2.6s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0.32;0.05;0.32" dur="2.6s" repeatCount="indefinite" />
+                </circle>
+                <circle r="16" fill="#e49f66" />
+                <circle r="7" fill="#1b0c06" />
+                <rect x="-86" y="-48" width="172" height="28" rx="14" fill="#faf6f0" />
+                <text x="0" y="-30" text-anchor="middle" fill="#2a140b" font-family="Poppins, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8">BEANS &amp; VERSE</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="map-address-card">
+            <div class="map-address-card__label" data-i18n="visit.pinLabel">MARINE DRIVE · COX'S BAZAR</div>
+            <p class="map-address-card__text" data-i18n="visit.address">
+              Plot 14, Kolatoli Marine Drive Road, Near Sugandha Point, Cox's Bazar 4700
+            </p>
+            <a href="https://maps.google.com/?q=Kolatoli+Coxs+Bazar+Bangladesh" target="_blank" rel="noopener noreferrer" class="map-address-card__link" data-i18n="visit.openMaps">
+              OPEN IN GOOGLE MAPS &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Hours & Contact Details -->
+        <div class="info-card">
+          <div>
+            <div class="info-block__label" data-i18n="visit.hoursLabel">OPENING HOURS</div>
+            <ul class="hours-list">
+              <li>
+                <span data-i18n="visit.satThu">Saturday – Thursday</span>
+                <strong>08:00 – 23:00</strong>
+              </li>
+              <li>
+                <span data-i18n="visit.fri">Friday</span>
+                <strong>14:30 – 23:30</strong>
+              </li>
+              <li>
+                <span data-i18n="visit.poetryNight">Open-Mic Poetry Night</span>
+                <strong>Fri · 19:30</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-contact-row">
+            <div>
+              <div class="info-block__label" data-i18n="visit.phoneLabel">PHONE</div>
+              <a href="tel:+8801711004829" class="info-value">+880 1711-004829</a>
+            </div>
+            <div>
+              <div class="info-block__label" data-i18n="visit.emailLabel">EMAIL</div>
+              <a href="mailto:hello@beansandverse.com" class="info-value">hello@beansandverse.com</a>
+            </div>
+          </div>
+
+          <div>
+            <div class="info-block__label" data-i18n="visit.followLabel">FOLLOW &amp; ORDERS</div>
+            <div class="social-icons">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="https://wa.me/8801711004829" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <button class="btn-pill btn-pill--caramel" id="visitBookBtn" style="width: 100%;">
+            <span data-i18n="visit.bookBtn">RESERVE A READING TABLE</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       Footer
+       ==================================================================== -->
+  <footer class="site-footer" data-header-theme="dark">
+    <div class="container">
+      <div class="footer-logo-wrap">
+        <img src="assets/logo-transparent-light.png" alt="Beans & Verse CAFÉ" class="footer-logo-img" />
+        <div class="footer-logo__sub">— SAME GREAT COFFEE, NEW PERSPECTIVES · COX'S BAZAR —</div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 BEANS &amp; VERSE CAFÉ — ALL RIGHTS RESERVED</span>
+        <div class="footer-links">
+          <a href="#story" data-i18n="nav.story">OUR STORY</a>
+          <a href="#menu" data-i18n="nav.menu">THE MENU</a>
+          <a href="#visit" data-i18n="nav.visit">VISIT US</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       2-Step Events & Table Reservation Modal
+       ==================================================================== -->
+  <div class="modal-backdrop" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-progress">
+        <div class="modal-progress__fill" id="modalProgressFill"></div>
+      </div>
+
+      <div class="modal-top">
+        <div>
+          <div class="modal-step-label" id="modalStepLabel">STEP 1 OF 2 · YOUR GATHERING</div>
+          <h3 class="modal-title" id="modalTitle">PLAN YOUR VISIT OR EVENT</h3>
+        </div>
+        <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="bookingForm">
+        <!-- Step 1 -->
+        <div id="modalStep1">
+          <div class="form-field">
+            <label data-i18n="modal.typeLabel">WHAT ARE WE HOSTING?</label>
+            <div class="chip-group" id="eventTypeChips">
+              <button type="button" class="chip-btn is-selected" data-value="Table Reservation">TABLE RESERVATION</button>
+              <button type="button" class="chip-btn" data-value="Poetry Night">POETRY NIGHT</button>
+              <button type="button" class="chip-btn" data-value="Book Club">BOOK CLUB</button>
+              <button type="button" class="chip-btn" data-value="Coastal Catering">COASTAL CATERING</button>
+              <button type="button" class="chip-btn" data-value="Private Celebration">CELEBRATION</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="guestCount" data-i18n="modal.guests">GUESTS</label>
+              <input id="guestCount" type="number" min="1" max="120" value="4" required />
+            </div>
+            <div class="form-field">
+              <label for="eventDate" data-i18n="modal.date">PREFERRED DATE</label>
+              <input id="eventDate" type="date" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="eventNotes" data-i18n="modal.notes">NOTES OR FAVORITE BREWS</label>
+            <textarea id="eventNotes" rows="3" placeholder="Corner window seat, oat milk lattes, acoustic setup..."></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <span></span>
+            <button type="button" class="btn-pill btn-pill--espresso" id="modalNextBtn">
+              <span data-i18n="modal.continue">CONTINUE</span> &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="modalStep2" hidden>
+          <div class="form-field">
+            <label for="guestName" data-i18n="modal.name">YOUR NAME</label>
+            <input id="guestName" type="text" placeholder="e.g. Arafat Rahman" required />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="guestPhone" data-i18n="modal.phone">PHONE / WHATSAPP</label>
+              <input id="guestPhone" type="tel" placeholder="+880 17XX-XXXXXX" required />
+            </div>
+            <div class="form-field">
+              <label for="guestEmail" data-i18n="modal.email">EMAIL</label>
+              <input id="guestEmail" type="email" placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-link" id="modalBackBtn">&larr; <span data-i18n="modal.back">BACK</span></button>
+            <button type="submit" class="btn-pill btn-pill--caramel">
+              <span data-i18n="modal.submit">CONFIRM REQUEST</span> &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirmation -->
+        <div id="modalSuccess" class="modal-success" hidden>
+          <div class="modal-success__icon">&#10003;</div>
+          <h4 class="modal-title" style="margin-bottom: 10px;" data-i18n="modal.doneTitle">WE'VE SAVED YOUR SPOT!</h4>
+          <p id="modalSummary" style="color: var(--ink-700); margin: 0 0 24px;"></p>
+          <button type="button" class="btn-pill btn-pill--espresso" id="modalDoneClose" data-i18n="modal.doneBtn">BACK TO BEANS &amp; VERSE</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Interactive Menu Item Tasting & Customize Modal
+       ==================================================================== -->
+  <div class="modal-backdrop" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle" aria-hidden="true">
+    <div class="modal-dialog item-modal-dialog">
+      <button class="modal-close item-modal__close" id="closeItemModalBtn" aria-label="Close item details">&times;</button>
+      <div class="item-modal__hero">
+        <img id="itemModalImg" src="assets/hero-cafe.jpg" alt="" />
+        <div class="item-modal__tags" id="itemModalTags"></div>
+      </div>
+
+      <div class="item-modal__body">
+        <div class="item-modal__head">
+          <h3 class="modal-title" id="itemModalTitle">Sea Salt Caramel Latte</h3>
+          <span class="item-modal__price" id="itemModalPrice">৳ 340</span>
+        </div>
+        <p class="item-modal__desc" id="itemModalDesc"></p>
+
+        <!-- Flavor Profile Meters -->
+        <div class="flavor-meters" id="flavorMeters">
+          <div class="flavor-meter">
+            <span data-i18n="item.intensity">Intensity</span>
+            <div class="meter-track"><div class="meter-fill" id="meterIntensity"></div></div>
+          </div>
+          <div class="flavor-meter">
+            <span data-i18n="item.sweetness">Sweetness</span>
+            <div class="meter-track"><div class="meter-fill" id="meterSweetness"></div></div>
+          </div>
+        </div>
+
+        <!-- Drink / Item Customization -->
+        <div id="itemCustomGroup">
+          <div class="custom-row">
+            <span class="custom-label" data-i18n="item.tempLabel">SERVING</span>
+            <div class="chip-group" id="customTempChips">
+              <button type="button" class="chip-btn is-selected" data-temp="Hot">HOT</button>
+              <button type="button" class="chip-btn" data-temp="Iced">ICED</button>
+            </div>
+          </div>
+          <div class="custom-row">
+            <span class="custom-label" data-i18n="item.milkLabel">MILK / UPGRADE</span>
+            <div class="chip-group" id="customMilkChips">
+              <button type="button" class="chip-btn is-selected" data-milk="House Milk" data-extra="0">HOUSE MILK</button>
+              <button type="button" class="chip-btn" data-milk="Oat Milk" data-extra="50">OAT MILK (+৳50)</button>
+              <button type="button" class="chip-btn" data-milk="Extra Shot" data-extra="70">EXTRA SHOT (+৳70)</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-pill btn-pill--espresso" id="itemModalAddBtn" style="width: 100%; margin-top: 8px;">
+          <span id="itemModalAddText">ADD TO MY TRAY · ৳ 340</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Floating Mobile-First Checkout Bar & Slide-Over Direct Order Drawer
+       ==================================================================== -->
+  <button type="button" class="tray-fab" id="trayFab" aria-label="Open your café tray" hidden>
+    <span class="tray-fab__left">
+      <span class="tray-fab__badge" id="trayFabCount">0</span>
+      <span class="tray-fab__label" id="trayFabLabel">YOUR TRAY · ৳ 0</span>
+    </span>
+    <span class="tray-fab__cta" data-i18n="tray.checkoutCta">CHECKOUT &rarr;</span>
+  </button>
+
+  <div class="tray-backdrop" id="trayBackdrop" aria-hidden="true">
+    <aside class="tray-drawer" role="dialog" aria-modal="true" aria-label="Your Café Order">
+      <div class="tray-drawer__head">
+        <div>
+          <div class="modal-step-label" data-i18n="tray.eyebrow">BEANS &amp; VERSE · COX'S BAZAR</div>
+          <h3 class="modal-title" data-i18n="tray.title">YOUR CAFÉ ORDER</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeTrayBtn" aria-label="Close order drawer">&times;</button>
+      </div>
+
+      <!-- Active Order View -->
+      <div id="trayOrderView" class="tray-view">
+        <div class="tray-mode-toggle tray-mode-toggle--3" role="group" aria-label="Order mode">
+          <button type="button" class="tray-mode-btn is-active" data-mode="Dine-In" data-i18n="tray.dineIn">Dine-In</button>
+          <button type="button" class="tray-mode-btn" data-mode="Pickup" data-i18n="tray.pickup">Pickup</button>
+          <button type="button" class="tray-mode-btn" data-mode="Delivery" data-i18n="tray.delivery">Delivery</button>
+        </div>
+
+        <div class="tray-scroll-area">
+          <div class="tray-items" id="trayItemsList"></div>
+
+          <!-- Smart Pairing Suggestions -->
+          <div class="tray-pairings" id="trayPairings">
+            <div class="tray-pairings__title" data-i18n="tray.pairTitle">PAIRS WELL WITH YOUR BREW</div>
+            <div class="tray-pairings__list" id="trayPairingsList"></div>
+          </div>
+
+          <!-- Quick Customer Details for Direct Order -->
+          <div class="tray-checkout-form">
+            <div class="tray-checkout-grid">
+              <div class="tray-input-wrap">
+                <label for="orderCustomerName" data-i18n="tray.nameLabel">YOUR NAME</label>
+                <input type="text" id="orderCustomerName" placeholder="e.g. Tanvir" />
+              </div>
+              <div class="tray-input-wrap">
+                <label for="orderCustomerPhone" data-i18n="tray.phoneLabel">PHONE</label>
+                <input type="tel" id="orderCustomerPhone" placeholder="017XX-XXXXXX" />
+              </div>
+            </div>
+            <div class="tray-input-wrap" id="orderLocationWrap">
+              <label for="orderLocationInput" id="orderLocationLabel" data-i18n="tray.tableLabel">TABLE NUMBER / SEAT</label>
+              <input type="text" id="orderLocationInput" placeholder="e.g. Table 04 / Window Nook" />
+            </div>
+            <div class="tray-input-wrap">
+              <label for="orderBaristaNote" data-i18n="tray.noteLabel">BARISTA NOTE (OPTIONAL)</label>
+              <input type="text" id="orderBaristaNote" placeholder="Less ice, less sugar, extra spicy..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="tray-drawer__foot">
+          <div class="tray-total-row">
+            <span data-i18n="tray.total">TOTAL PAYABLE</span>
+            <strong id="trayTotalAmount">৳ 0</strong>
+          </div>
+          <div class="tray-foot-btns">
+            <button type="button" class="btn-pill btn-pill--espresso" id="trayDirectOrderBtn" style="width: 100%;">
+              <span data-i18n="tray.directOrder">PLACE DIRECT ORDER &#10022;</span>
+            </button>
+            <button type="button" class="btn-pill btn-pill--caramel" id="trayWhatsappBtn" style="width: 100%;">
+              <span data-i18n="tray.whatsapp">SEND ON WHATSAPP</span> &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instant Digital Order Ticket / Receipt View -->
+      <div id="trayReceiptView" class="tray-receipt" hidden>
+        <div class="receipt-badge">&#10003;</div>
+        <div class="modal-step-label" id="receiptOrderId">ORDER #BV-2026</div>
+        <h4 class="modal-title" style="margin-bottom: 8px;" data-i18n="tray.receiptTitle">SENT TO OUR BARISTA!</h4>
+        <p class="receipt-sub" id="receiptMeta"></p>
+        <div class="receipt-card" id="receiptItems"></div>
+        <div class="tray-foot-btns" style="width: 100%; margin-top: 18px;">
+          <button type="button" class="btn-pill btn-pill--caramel" id="receiptWhatsappBtn" style="width: 100%;">
+            <span data-i18n="tray.whatsappCopy">ALSO SEND TO WHATSAPP</span> &rarr;
+          </button>
+          <button type="button" class="btn-link" id="receiptNewOrderBtn" style="margin: 8px auto 0;" data-i18n="tray.newOrder">START NEW ORDER</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
